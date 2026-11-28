@@ -4,7 +4,6 @@ import { env } from '../config/env.js';
 const COMUN = {
   standardHeaders: 'draft-8',
   legacyHeaders: false,
-  skip: () => env.nodeEnv === 'test',
   handler: (req, res) =>
     res.status(429).json({
       ok: false,

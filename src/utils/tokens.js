@@ -1,11 +1,9 @@
 import { randomBytes, createHash } from 'node:crypto';
 
-/** Token aleatorio de 32 bytes expresado en 64 caracteres hexadecimales. */
 export function generarToken() {
   return randomBytes(32).toString('hex');
 }
 
-/** Solo se guarda el hash; el token original viaja al usuario. */
 export function hashToken(token) {
   return createHash('sha256').update(token).digest('hex');
 }

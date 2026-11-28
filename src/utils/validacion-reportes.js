@@ -8,7 +8,6 @@ export const ESTATUS_REPORTE = [
   'cancelado'
 ];
 
-/** Máquina de estados de la operación del staff. */
 export const TRANSICIONES = {
   abierto: ['en_proceso', 'cancelado'],
   en_proceso: ['resuelto', 'cancelado'],
@@ -24,12 +23,10 @@ const UUID_V4_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const CODIGO_POSTAL_RE = /^\d{5}$/;
 
-/** Folio legible y estable: RMX-000042. */
 export function formatearFolio(id) {
   return `RMX-${String(id).padStart(6, '0')}`;
 }
 
-/** Puntos base de riesgo; el resto de la prioridad se calcula al consultar. */
 export function puntosRiesgo(nivel) {
   return { alto: 25, medio: 10, bajo: 0 }[nivel] ?? 0;
 }
@@ -50,10 +47,6 @@ function aNumero(valor) {
   return Number(texto);
 }
 
-/**
- * Valida y normaliza los datos de un reporte. Acepta JSON o campos de
- * multipart/form-data (todos llegan como texto).
- */
 export function validarReporte(body = {}) {
   const errores = {};
 
