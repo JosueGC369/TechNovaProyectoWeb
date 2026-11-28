@@ -20,7 +20,9 @@
                     "db:seed":  "node src/db/seed.js",
                     "db:pg:local":  "node scripts/pg-local-server.js",
                     "supabase:setup":  "node scripts/setup-supabase.js",
-                    "test":  "node --test"
+                    "test":  "node --test",
+                    "diagnostico":  "node scripts/diagnostico.js",
+                    "diagnostico:prod":  "node scripts/diagnostico.js https://reportamx-technova.vercel.app"
                 },
     "dependencies":  {
                          "@supabase/supabase-js":  "^2.119.2",
