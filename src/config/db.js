@@ -2,10 +2,15 @@ import mysql from 'mysql2/promise';
 import pg from 'pg';
 import { env } from './env.js';
 
+/**
+ * La app funciona con MySQL en local y con PostgreSQL en Supabase.
+ * Basta con definir DATABASE_URL para activar el modo PostgreSQL.
+ */
 export const esPostgres = Boolean(process.env.DATABASE_URL);
 
 const { Pool } = pg;
 
+// PostgreSQL devuelve BIGINT y NUMERIC como texto; la app espera números.
 pg.types.setTypeParser(20, (valor) => Number(valor));
 pg.types.setTypeParser(1700, (valor) => Number(valor));
 
@@ -60,6 +65,10 @@ function esInsercion(sql) {
   return /^\s*INSERT\b/i.test(sql);
 }
 
+/**
+ * PostgreSQL necesita RETURNING id para imitar el insertId de MySQL.
+ * Todas las tablas de la app usan una columna id.
+ */
 function prepararSql(sql) {
   let texto = sql;
 
@@ -96,21 +105,104 @@ function clienteCompatible(conexion) {
   };
 }
 
+/** Ejecuta una consulta y devuelve las filas (o el resultado de la escritura). */
+export async function q(sql, parametros = []) {
+  if (!esPostgres) {
+    const [resultado] = await pool.query(sql, parametros);
+    return resultado;
+  }
+
+  return ejecutarCon(pool, sql, parametros);
+}
+
+/** Devuelve la primera fila o null. */
 export async function uno(sql, parametros = []) {
   const filas = await q(sql, parametros);
   return filas[0] ?? null;
 }
 
+/** Ejecuta varias operaciones dentro de una transacción. */
+export async function transaccion(fn) {
+  if (!esPostgres) {
+    const conexion = await pool.getConnection();
+    try {
+      await conexion.beginTransaction();
+      const resultado = await fn(conexion);
+      await conexion.commit();
+      return resultado;
+    } catch (error) {
+      await conexion.rollback();
+      throw error;
+    } finally {
+      conexion.release();
+    }
+  }
+
+  const conexion = await pool.connect();
+  try {
+    await conexion.query('BEGIN');
+    const resultado = await fn(clienteCompatible(conexion));
+    await conexion.query('COMMIT');
+    return resultado;
+  } catch (error) {
+    await conexion.query('ROLLBACK');
+    throw error;
+  } finally {
+    conexion.release();
+  }
+}
+
+export async function cerrarPool() {
+  if (esPostgres) {
+    await pool.end();
+    return;
+  }
+
+  await pool.end();
+}
+
+/**
+ * Diferencia en horas entre dos columnas, con la sintaxis de cada motor.
+ * MySQL trunca a horas enteras; PostgreSQL conserva la fracción.
+ */
 export function horasEntre(inicio, fin) {
   return esPostgres
     ? `EXTRACT(EPOCH FROM (${fin} - ${inicio})) / 3600`
     : `TIMESTAMPDIFF(HOUR, ${inicio}, ${fin})`;
 }
 
+/** Orden fijo de roles, sin FIELD() de MySQL. */
+export const ORDEN_ROLES_SQL = `
+  CASE rol
+    WHEN 'ciudadano' THEN 1
+    WHEN 'supervisor' THEN 2
+    WHEN 'admin' THEN 3
+    ELSE 4
+  END
+`;
+
+/**
+ * Comparación de texto parcial. MySQL ya ignora mayúsculas con su
+ * colación; PostgreSQL necesita ILIKE para lograr lo mismo.
+ */
 export function textoContiene(campo) {
   return esPostgres ? `${campo} ILIKE ?` : `${campo} LIKE ?`;
 }
 
+/** Fragmento ON CONFLICT / ON DUPLICATE KEY para los upserts. */
+export function conflictoPermisosSQL() {
+  return esPostgres
+    ? `ON CONFLICT (rol, modulo) DO UPDATE SET
+         puede_leer = EXCLUDED.puede_leer,
+         puede_escribir = EXCLUDED.puede_escribir,
+         puede_ejecutar = EXCLUDED.puede_ejecutar`
+    : `ON DUPLICATE KEY UPDATE
+         puede_leer = VALUES(puede_leer),
+         puede_escribir = VALUES(puede_escribir),
+         puede_ejecutar = VALUES(puede_ejecutar)`;
+}
+
+/** Fragmento ON CONFLICT / ON DUPLICATE KEY para categorías. */
 export function conflictoCategoriasSQL() {
   return esPostgres
     ? `ON CONFLICT (nombre) DO UPDATE SET
@@ -125,6 +217,18 @@ export function conflictoCategoriasSQL() {
          activa = 1`;
 }
 
+/** Fragmento ON CONFLICT / ON DUPLICATE KEY para cuadrillas. */
+export function conflictoCuadrillasSQL() {
+  return esPostgres
+    ? `ON CONFLICT (nombre) DO UPDATE SET
+         especialidad = EXCLUDED.especialidad,
+         activa = 1`
+    : `ON DUPLICATE KEY UPDATE
+         especialidad = VALUES(especialidad),
+         activa = 1`;
+}
+
+/** Fragmento ON CONFLICT / ON DUPLICATE KEY para usuarios. */
 export function conflictoUsuariosSQL() {
   return esPostgres
     ? `ON CONFLICT (correo) DO UPDATE SET

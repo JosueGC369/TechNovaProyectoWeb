@@ -19,7 +19,8 @@
                     "db:init":  "node src/db/init.js",
                     "db:seed":  "node src/db/seed.js",
                     "db:pg:local":  "node scripts/pg-local-server.js",
-                    "supabase:setup":  "node scripts/setup-supabase.js"
+                    "supabase:setup":  "node scripts/setup-supabase.js",
+                    "test":  "node --test"
                 },
     "dependencies":  {
                          "@supabase/supabase-js":  "^2.119.2",
