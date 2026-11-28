@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear supervisor — ReportaMX</title>
+  <meta name="description" content="Crea una cuenta individual para un supervisor de ReportaMX.">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-pagina="admin-supervisores">
+  <div class="app">
+    <div class="velo" id="velo" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Menú lateral"></aside>
+    <div class="principal">
+      <header class="topbar">
+        <div class="topbar__izquierda">
+          <button class="boton-menu" id="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div><p class="topbar__titulo">Crear supervisor</p><p class="topbar__subtitulo">Una cuenta propia para cada supervisor</p></div>
+        </div>
+        <div class="topbar__derecha">
+          <div class="usuario-chip" title="Cuenta autenticada"><span class="usuario-chip__iniciales" id="usuario-iniciales">··</span><span class="usuario-chip__datos"><span class="usuario-chip__nombre" id="usuario-nombre">Cargando…</span><span class="usuario-chip__rol" id="usuario-rol">—</span></span></div>
+          <button class="btn btn--secundario btn--chico" id="btn-logout" type="button">Salir</button>
+        </div>
+      </header>
+      <main class="contenido">
+        <div class="alerta alerta--error" id="aviso" role="alert" aria-live="polite" hidden></div>
+        <section class="panel" aria-labelledby="titulo-formulario">
+          <div class="panel__cabecera"><h1 id="titulo-formulario">Nueva cuenta de supervisor</h1></div>
+          <div class="panel__cuerpo">
+                        <form id="form-supervisor" novalidate>
+              <div class="campo" data-campo="nombre"><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required><p class="campo__error" data-error="nombre" aria-live="polite"></p></div>
+              <div class="campo" data-campo="correo"><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" autocomplete="email" maxlength="150" required><p class="campo__error" data-error="correo" aria-live="polite"></p></div>
+              <div class="campo" data-campo="password"><label for="password">Contraseña inicial</label><input id="password" name="password" type="password" autocomplete="new-password" maxlength="128" required><p class="campo__error" data-error="password" aria-live="polite"></p></div>
+              <div class="campo" data-campo="confirmacion"><label for="confirmacion">Confirma la contraseña</label><input id="confirmacion" name="confirmacion" type="password" autocomplete="new-password" maxlength="128" required><p class="campo__error" data-error="confirmacion" aria-live="polite"></p></div>
+              <button class="btn btn--primario btn--grande" id="btn-crear-supervisor" type="submit">Crear cuenta de supervisor</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/admin-supervisores.js"></script>
+</body>
+</html>

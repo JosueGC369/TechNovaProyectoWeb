@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReportaMX — Tu colonia, más cuidada</title>
+  <meta name="description" content="Reporta baches, luminarias, fugas y otros problemas de tu colonia. Da seguimiento a cada reporte y consulta el avance en un enlace público.">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/inicio.css">
+</head>
+<body class="inicio">
+  <a class="salto-lectura" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <div class="contenedor encabezado__fila">
+      <a class="marca" href="/" aria-label="ReportaMX, inicio">
+        <span class="marca__icono" aria-hidden="true"><img src="/img/logo.svg" alt=""></span>
+        <span class="marca__texto">
+          <span class="marca__nombre">ReportaMX</span>
+          <span class="marca__sub">TechNova</span>
+        </span>
+      </a>
+
+      <nav class="navegacion" aria-label="Navegación principal">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#categorias">Qué puedes reportar</a>
+        
+      </nav>
+
+      <div class="encabezado__acciones">
+        <a class="btn btn--fantasma" href="/login.html">Iniciar sesión</a>
+        <a class="btn btn--primario" href="/registro.html">Crear cuenta</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="inicio-hero">
+      <div class="contenedor">
+        <h1>Tu colonia, más cuidada</h1>
+        <p>
+          Reporta baches, luminarias, fugas y otros problemas de tu colonia.
+          Da seguimiento a cada reporte y consulta el avance en un enlace público.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccion seccion--alterna" id="categorias">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <h2>¿Qué puedes reportar?</h2>
+          <p>
+            Cada categoría tiene un tiempo objetivo distinto. Al crear tu reporte
+            te mostramos la fecha límite estimada y te avisamos cuando cambie de
+            estatus.
+          </p>
+        </div>
+
+        <div class="rejilla rejilla--6">
+          <article class="tarjeta categoria">
+            <h3>Bache</h3>
+            <p>Hundimientos o grietas en calles y avenidas.</p>
+            <div class="categoria__pie"></div>
+          </article>
+
+          <article class="tarjeta categoria">
+            <h3>Luminaria</h3>
+            <p>Lámparas fundidas, intermitentes o postes sin luz.</p>
+            <div class="categoria__pie"></div>
+          </article>
+
+          <article class="tarjeta categoria">
+            <h3>Cable suelto</h3>
+            <p>Cables eléctricos o de telecomunicaciones expuestos.</p>
+            <div class="categoria__pie"></div>
+          </article>
+
+          <article class="tarjeta categoria">
+            <h3>Drenaje</h3>
+            <p>Alcantarillas tapadas, broqueles sin tapa o escurrimientos.</p>
+            <div class="categoria__pie"></div>
+          </article>
+
+          <article class="tarjeta categoria">
+            <h3>Fuga de agua</h3>
+            <p>Tuberías rotas, tomas clandestinas o fugas en la vía pública.</p>
+            <div class="categoria__pie"></div>
+          </article>
+
+          <article class="tarjeta categoria">
+            <h3>Árbol caído</h3>
+            <p>Árboles o ramas que obstruyen la vía o representan riesgo.</p>
+            <div class="categoria__pie"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="como-funciona">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <h2>Así funciona</h2>
+        </div>
+
+        <div class="rejilla rejilla--4">
+          <article class="tarjeta paso">
+            <span class="paso__numero">01</span>
+            <h3>Reporta</h3>
+            <p>Describe la falla, elige la categoría y adjunta una foto. Tu ubicación se toma del GPS o se marca en el mapa.</p>
+          </article>
+
+          <article class="tarjeta paso">
+            <span class="paso__numero">02</span>
+            <h3>Se valida</h3>
+            <p>Revisamos que el reporte esté completo y que no duplique otro cercano. Recibes un folio único.</p>
+          </article>
+
+          <article class="tarjeta paso">
+            <span class="paso__numero">03</span>
+            <h3>Se asigna</h3>
+            <p>El supervisor lo canaliza a la cuadrilla adecuada y actualiza el estatus con cada avance.</p>
+          </article>
+
+          <article class="tarjeta paso">
+            <span class="paso__numero">04</span>
+            <h3>Se resuelve</h3>
+            <p>La cuadrilla cierra el reporte con evidencia. Tú confirmas el resultado y calificas la atención.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="/js/landing.js"></script>
+</body>
+</html>

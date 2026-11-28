@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Métricas y administración — ReportaMX</title>
+  <meta name="description" content="Métricas operativas y categorías de ReportaMX.">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-pagina="admin-metricas">
+  <div class="app">
+    <div class="velo" id="velo" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Menú lateral"></aside>
+
+    <div class="principal">
+      <header class="topbar">
+        <div class="topbar__izquierda">
+          <button class="boton-menu" id="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div>
+            <p class="topbar__titulo">Métricas y administración</p>
+          </div>
+        </div>
+
+        <div class="topbar__derecha">
+          <div class="usuario-chip" title="Cuenta autenticada">
+            <span class="usuario-chip__iniciales" id="usuario-iniciales">··</span>
+            <span class="usuario-chip__datos">
+              <span class="usuario-chip__nombre" id="usuario-nombre">Cargando…</span>
+              <span class="usuario-chip__rol" id="usuario-rol">—</span>
+            </span>
+          </div>
+          <button class="btn btn--secundario btn--chico" id="btn-logout" type="button">Salir</button>
+        </div>
+      </header>
+
+      <main class="contenido">
+        <div class="alerta alerta--error" id="aviso" role="alert" aria-live="polite" hidden></div>
+
+        <div class="encabezado-pagina">
+          <div>
+            <h1>Resumen de la operación</h1>
+          </div>
+          <div class="encabezado-pagina__acciones">
+            <a class="btn btn--secundario btn--chico" href="/admin.html">Volver a la bandeja</a>
+          </div>
+        </div>
+
+        <section class="metricas" aria-label="Métricas principales">
+          <article class="tarjeta metrica">
+            <span class="metrica__etiqueta">Total</span>
+            <strong class="metrica__valor" id="metrica-total">—</strong>
+          </article>
+          <article class="tarjeta metrica">
+            <span class="metrica__etiqueta">Abiertos</span>
+            <strong class="metrica__valor" id="metrica-abiertos">—</strong>
+          </article>
+          <article class="tarjeta metrica">
+            <span class="metrica__etiqueta">Resueltos</span>
+            <strong class="metrica__valor" id="metrica-resueltos">—</strong>
+          </article>
+          <article class="tarjeta metrica">
+            <span class="metrica__etiqueta">Vencidos</span>
+            <strong class="metrica__valor" id="metrica-vencidos">—</strong>
+          </article>
+        </section>
+
+        <div class="dos-columnas">
+          <section class="panel">
+            <div class="panel__cabecera">
+              <h2>Reportes por estatus</h2>
+            </div>
+            <div class="panel__cuerpo">
+              <div class="graficas" id="grafica-estatus"></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__cabecera">
+              <h2>Reportes por colonia</h2>
+            </div>
+            <div class="panel__cuerpo">
+              <div class="graficas" id="grafica-colonias"></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="dos-columnas">
+          <section class="panel">
+            <div class="panel__cabecera">
+              <h2>Reportes por categoría</h2>
+            </div>
+            <div class="panel__cuerpo">
+              <div class="graficas" id="grafica-categorias"></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel__cabecera">
+            <h2>Tiempos máximos por categoría</h2>
+          </div>
+          <div class="panel__cuerpo">
+            <div class="tabla-envoltura">
+              <table class="tabla" aria-label="Categorías y tiempos máximos">
+                <thead>
+                  <tr>
+                    <th scope="col">Categoría</th>
+                    <th scope="col">Tiempo máximo</th>
+                    <th scope="col">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="categorias-lista"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/admin-metricas.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+
+body.inicio {
+  background: var(--blanco);
+}
+
+.inicio-hero {
+  background: var(--fondo);
+  padding: clamp(72px, 11vw, 128px) 0 clamp(64px, 9vw, 110px);
+  text-align: center;
+}
+
+.inicio-hero h1 {
+  color: var(--marino-800);
+  font-weight: 800;
+  margin: 0 0 18px;
+}
+
+.inicio-hero p {
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--gris-700);
+  font-size: 1.12rem;
+}
+
+.inicio #categorias {
+  background: var(--blanco);
+  border: 0;
+}
+
+.inicio #como-funciona {
+  background: var(--fondo);
+}
+
+.inicio .seccion__cabecera {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.inicio .seccion h2 {
+  color: var(--marino-900);
+  font-weight: 800;
+}

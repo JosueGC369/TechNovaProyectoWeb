@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear reporte — ReportaMX</title>
+  <meta name="description" content="Reporta un problema de infraestructura urbana en tu colonia.">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-pagina="reporte-nuevo">
+  <div class="app">
+    <div class="velo" id="velo" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Menú lateral">
+      <div class="sidebar__marca">
+        <a class="marca marca--clara" href="/app.html" data-inicio aria-label="ReportaMX, inicio">
+          <span class="marca__icono" aria-hidden="true"><img src="/img/logo.svg" alt=""></span>
+          <span class="marca__texto">
+            <span class="marca__nombre">ReportaMX</span>
+            <span class="marca__sub">TechNova</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="sidebar__grupo" aria-label="Principal">
+        <span class="sidebar__titulo">Principal</span>
+
+        <a class="sidebar__enlace" href="/app.html" data-roles="ciudadano" data-pagina="resumen">
+          <svg class="sidebar__icono" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          Resumen
+        </a>
+
+        <a class="sidebar__enlace" href="/admin.html" data-roles="supervisor admin" data-pagina="admin">
+          <svg class="sidebar__icono" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3.5 12.5h4l2 3h5l2-3h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5.5 5.5h13l2 7v5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17.5v-5l2-7Z" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          Bandeja operativa
+        </a>
+
+        <a class="sidebar__enlace" href="/mapa.html" data-pagina="mapa">
+          <svg class="sidebar__icono" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 21s6.5-4.8 6.5-10.2a6.5 6.5 0 1 0-13 0C5.5 16.2 12 21 12 21Z" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="10.6" r="2.2" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          Mapa de colonia
+        </a>
+
+        <a class="sidebar__enlace" href="/mis-reportes.html" data-roles="ciudadano" data-pagina="mis-reportes">
+          <svg class="sidebar__icono" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M14 3.5V8h4M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Mis reportes
+        </a>
+
+        <a class="sidebar__enlace" href="/reporte-nuevo.html" data-roles="ciudadano" data-pagina="reporte-nuevo">
+          <svg class="sidebar__icono" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Crear reporte
+        </a>
+      </nav>
+
+      <nav class="sidebar__grupo" data-roles="supervisor admin" aria-label="Gestión">
+        <span class="sidebar__titulo">Gestión</span>
+
+        <a class="sidebar__enlace" href="/admin-metricas.html" data-roles="supervisor admin" data-pagina="admin-metricas">
+          <svg class="sidebar__icono" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Métricas
+        </a>
+      </nav>
+
+      <nav class="sidebar__grupo" aria-label="Cuenta">
+        <span class="sidebar__titulo">Cuenta</span>
+
+        <a class="sidebar__enlace" href="/notificaciones.html" data-pagina="notificaciones">
+          <svg class="sidebar__icono" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 8.5a6 6 0 1 0-12 0c0 7-2.5 7-2.5 7h17S18 15.5 18 8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M10 19.5a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Notificaciones
+        </a>
+      </nav>
+
+    </aside>
+
+    <div class="principal">
+      <header class="topbar">
+        <div class="topbar__izquierda">
+          <button class="boton-menu" id="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div>
+            <p class="topbar__titulo">Crear reporte</p>
+            <p class="topbar__subtitulo">Describe el problema</p>
+          </div>
+        </div>
+
+        <div class="topbar__derecha">
+          <div class="usuario-chip" title="Cuenta autenticada">
+            <span class="usuario-chip__iniciales" id="usuario-iniciales">··</span>
+            <span class="usuario-chip__datos">
+              <span class="usuario-chip__nombre" id="usuario-nombre">Cargando…</span>
+              <span class="usuario-chip__rol" id="usuario-rol">—</span>
+            </span>
+          </div>
+          <button class="btn btn--secundario btn--chico" id="btn-logout" type="button">Salir</button>
+        </div>
+      </header>
+
+      <main class="contenido">
+        <div class="alerta alerta--error" id="aviso" role="alert" aria-live="polite" hidden></div>
+
+        <div class="encabezado-pagina">
+          <div>
+            <h1>Reporta un problema en tu colonia</h1>
+          </div>
+          <div class="encabezado-pagina__acciones">
+            <a class="btn btn--secundario btn--chico" href="/mis-reportes.html">Mis reportes</a>
+          </div>
+        </div>
+
+        <section class="panel" id="exito" hidden aria-live="polite">
+          <div class="panel__cabecera">
+            <h2>Reporte creado</h2>
+            <span class="badge badge--teal">Listo</span>
+          </div>
+          <div class="panel__cuerpo">
+            <div class="alerta alerta--exito">
+              <div>
+                <strong>Tu reporte ya está registrado.</strong>
+                Guárdalo con este folio: <b id="exito-folio">—</b>.
+              </div>
+            </div>
+            <div class="campo">
+              <label for="exito-enlace">Enlace público de seguimiento</label>
+              <div class="campo__control">
+                <input id="exito-enlace" type="text" readonly>
+              </div>
+              <span class="campo__ayuda">
+                Compártelo con tus vecinos para que consulten el avance sin
+                iniciar sesión.
+              </span>
+            </div>
+            <div class="acciones-formulario" style="padding-left:0;padding-right:0;background:transparent;border-top:0">
+              <a class="btn btn--primario" id="exito-ver" href="/app.html">Ver mi reporte</a>
+              <button class="btn btn--secundario" id="exito-copiar" type="button">Copiar enlace</button>
+              <a class="btn btn--fantasma" href="/mis-reportes.html">Ir a mis reportes</a>
+            </div>
+          </div>
+        </section>
+
+        <form class="panel" id="form-reporte" method="post" novalidate enctype="multipart/form-data">
+          <div class="form-seccion" id="seccion-duplicados" hidden>
+            <div class="duplicados" id="duplicados">
+              <h3>Puede que este problema ya esté reportado</h3>
+              <p id="duplicados-texto">
+                Encontramos reportes abiertos de la misma categoría a menos de
+                30 metros. Revisa si alguno es el mismo problema.
+              </p>
+              <div id="duplicados-lista"></div>
+              <div class="duplicados__pie">
+                <button class="btn btn--primario btn--chico" id="btn-forzar" type="button">
+                  Es un reporte distinto, continuar
+                </button>
+                <button class="btn btn--secundario btn--chico" id="btn-descartar-duplicados" type="button">
+                  Volver a revisar mis datos
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <section class="form-seccion">
+            <h2 class="form-seccion__titulo">
+              <span class="form-seccion__numero">1</span>
+              Cuéntanos qué pasa
+            </h2>
+            <div class="form-grid">
+              <div class="campo campo--ancho" data-campo="titulo">
+                <label for="titulo">Título del reporte</label>
+                <input id="titulo" name="titulo" type="text" maxlength="150" required
+                  placeholder="Ej. Bache profundo frente a la primaria" autocomplete="off">
+                <span class="campo__error" data-error="titulo"></span>
+              </div>
+
+              <div class="campo" data-campo="id_categoria">
+                <label for="id_categoria">Categoría</label>
+                <select id="id_categoria" name="id_categoria" required disabled>
+                  <option value="">Cargando categorías…</option>
+                </select>
+                <span class="campo__error" data-error="id_categoria"></span>
+              </div>
+
+              <div class="campo" data-campo="nivel_riesgo">
+                <label for="nivel_riesgo">Nivel de riesgo</label>
+                <select id="nivel_riesgo" name="nivel_riesgo" required>
+                  <option value="bajo">Bajo</option>
+                  <option value="medio" selected>Medio</option>
+                  <option value="alto">Alto</option>
+                </select>
+                <span class="campo__error" data-error="nivel_riesgo"></span>
+              </div>
+
+              <div class="campo campo--ancho" data-campo="descripcion">
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion" name="descripcion" maxlength="5000" required
+                  placeholder="Describe el problema, desde cuándo está así y cómo afecta a la colonia."></textarea>
+                <span class="campo__error" data-error="descripcion"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-seccion">
+            <h2 class="form-seccion__titulo">
+              <span class="form-seccion__numero">2</span>
+              Ubica el problema
+            </h2>
+            <div class="ubicacion-acciones">
+              <button class="btn btn--secundario btn--chico" id="btn-ubicacion" type="button">
+                <svg viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true">
+                  <path d="M12 21s6.5-4.8 6.5-10.2a6.5 6.5 0 1 0-13 0C5.5 16.2 12 21 12 21Z" stroke="currentColor" stroke-width="1.8"/>
+                  <circle cx="12" cy="10.6" r="2.2" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+                Usar mi ubicación actual
+              </button>
+              <span class="ubicacion-acciones__estado" id="ubicacion-estado"></span>
+            </div>
+
+            <div class="form-grid">
+              <div class="campo" data-campo="latitud">
+                <label for="latitud">Latitud</label>
+                <input id="latitud" name="latitud" type="number" step="any" min="-90" max="90" required
+                  placeholder="19.432608">
+                <span class="campo__error" data-error="latitud"></span>
+              </div>
+
+              <div class="campo" data-campo="longitud">
+                <label for="longitud">Longitud</label>
+                <input id="longitud" name="longitud" type="number" step="any" min="-180" max="180" required
+                  placeholder="-99.133209">
+                <span class="campo__error" data-error="longitud"></span>
+              </div>
+
+              <div class="campo" data-campo="colonia">
+                <label for="colonia">Colonia</label>
+                <input id="colonia" name="colonia" type="text" maxlength="100"
+                  placeholder="Ej. Centro" autocomplete="address-level3">
+                <span class="campo__error" data-error="colonia"></span>
+              </div>
+
+              <div class="campo" data-campo="codigo_postal">
+                <label for="codigo_postal">Código postal</label>
+                <input id="codigo_postal" name="codigo_postal" type="text" inputmode="numeric"
+                  maxlength="5" pattern="\d{5}" placeholder="06000" autocomplete="postal-code">
+                <span class="campo__error" data-error="codigo_postal"></span>
+              </div>
+
+              <div class="campo campo--ancho" data-campo="direccion_aproximada">
+                <label for="direccion_aproximada">Dirección aproximada</label>
+                <input id="direccion_aproximada" name="direccion_aproximada" type="text" maxlength="255"
+                  placeholder="Ej. Av. Juárez 100, entre Reforma e Insurgentes" autocomplete="street-address">
+                <span class="campo__error" data-error="direccion_aproximada"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-seccion">
+            <h2 class="form-seccion__titulo">
+              <span class="form-seccion__numero">3</span>
+              Adjunta fotos (opcional)
+            </h2>
+            <div class="zona-fotos">
+              <span class="zona-fotos__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="m4 17 5-4 3.5 3 3-2.5L20 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div class="zona-fotos__texto">
+                <strong>Fotos del problema</strong>
+                <span id="fotos-estado">Aún no has seleccionado fotos.</span>
+              </div>
+              <label class="btn btn--secundario btn--chico" for="fotos">Elegir fotos</label>
+              <input class="archivo-oculto" id="fotos" name="fotos" type="file"
+                accept="image/jpeg,image/png,image/webp" multiple>
+            </div>
+
+            <div class="fotos-grid" id="fotos-preview"></div>
+            <div class="campo__error" data-error="fotos" id="error-fotos"></div>
+
+          </section>
+
+          <div class="acciones-formulario">
+            <a class="btn btn--secundario" href="/app.html">Cancelar</a>
+            <button class="btn btn--primario" id="btn-enviar" type="submit">
+              Publicar reporte
+            </button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/reporte-nuevo.js"></script>
+</body>
+</html>

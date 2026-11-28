@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calificar atención — ReportaMX</title>
+  <meta name="description" content="Califica la atención recibida en un reporte resuelto.">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-pagina="encuesta">
+  <div class="app">
+    <div class="velo" id="velo" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Menú lateral"></aside>
+
+    <div class="principal">
+      <header class="topbar">
+        <div class="topbar__izquierda">
+          <button class="boton-menu" id="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div>
+            <p class="topbar__titulo">Calificar atención</p>
+            <p class="topbar__subtitulo">Tu opinión mejora el servicio</p>
+          </div>
+        </div>
+
+        <div class="topbar__derecha">
+          <div class="usuario-chip" title="Cuenta autenticada">
+            <span class="usuario-chip__iniciales" id="usuario-iniciales">··</span>
+            <span class="usuario-chip__datos">
+              <span class="usuario-chip__nombre" id="usuario-nombre">Cargando…</span>
+              <span class="usuario-chip__rol" id="usuario-rol">—</span>
+            </span>
+          </div>
+          <button class="btn btn--secundario btn--chico" id="btn-logout" type="button">Salir</button>
+        </div>
+      </header>
+
+      <main class="contenido">
+        <h1 class="solo-lectura">Calificar atención</h1>
+        <div class="alerta alerta--error" id="aviso" role="alert" aria-live="polite" hidden></div>
+
+        <div class="estado-carga" id="cargando">
+          <span class="cargando" aria-hidden="true"></span>
+          Cargando el reporte…
+        </div>
+
+        <section class="panel" id="panel-error" hidden>
+          <div class="panel__cuerpo">
+            <div class="vacio">
+              <div class="vacio__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M12 8v4.5M12 15.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h2 id="error-titulo">No se puede calificar</h2>
+              <p id="error-texto">—</p>
+              <a class="btn btn--secundario btn--chico" href="/mis-reportes.html">Volver a mis reportes</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-exito" hidden>
+          <div class="panel__cuerpo">
+            <div class="vacio">
+              <div class="vacio__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="m5 12.5 4.2 4.2L19 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h2>Gracias por calificar</h2>
+              <p id="exito-texto">Tu opinión quedó registrada.</p>
+              <div class="encabezado-pagina__acciones" style="justify-content:center">
+                <a class="btn btn--primario btn--chico" id="exito-reporte" href="/mis-reportes.html">Ver mi reporte</a>
+                <a class="btn btn--secundario btn--chico" href="/mis-reportes.html">Volver a mis reportes</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel encuesta-card" id="panel-formulario" hidden>
+          <div class="panel__cabecera">
+            <h2>¿Cómo fue la atención?</h2>
+            <span class="badge badge--teal">Reporte resuelto</span>
+          </div>
+          <div class="panel__cuerpo">
+            <div class="encuesta-resumen" id="encuesta-resumen">
+              <strong id="encuesta-folio">—</strong>
+              <span id="encuesta-titulo">—</span>
+            </div>
+
+            <form id="form-encuesta" novalidate>
+              <div class="campo" data-campo="calificacion" style="margin-top:18px">
+                <label>Calificación</label>
+                <fieldset class="estrellas" aria-label="Calificación de 1 a 5 estrellas">
+                  <input id="estrella-5" type="radio" name="calificacion" value="5" aria-label="5 estrellas">
+                  <label for="estrella-5" title="5 estrellas">★</label>
+                  <input id="estrella-4" type="radio" name="calificacion" value="4" aria-label="4 estrellas">
+                  <label for="estrella-4" title="4 estrellas">★</label>
+                  <input id="estrella-3" type="radio" name="calificacion" value="3" aria-label="3 estrellas">
+                  <label for="estrella-3" title="3 estrellas">★</label>
+                  <input id="estrella-2" type="radio" name="calificacion" value="2" aria-label="2 estrellas">
+                  <label for="estrella-2" title="2 estrellas">★</label>
+                  <input id="estrella-1" type="radio" name="calificacion" value="1" aria-label="1 estrella">
+                  <label for="estrella-1" title="1 estrella">★</label>
+                </fieldset>
+                <span class="campo__error" data-error="calificacion" id="error-calificacion"></span>
+              </div>
+
+              <div class="campo" data-campo="comentarios">
+                <label for="comentarios">Comentarios (opcional)</label>
+                <textarea id="comentarios" maxlength="2000"
+                  placeholder="Cuéntanos qué funcionó y qué podría mejorar."></textarea>
+                <span class="campo__ayuda">
+                  Máximo 2000 caracteres. <span id="contador-comentarios">0 / 2000</span>
+                </span>
+                <span class="campo__error" id="error-comentarios"></span>
+              </div>
+
+              <div class="acciones-formulario" style="padding:0;background:transparent;border-top:0">
+                <a class="btn btn--secundario" href="/mis-reportes.html">Cancelar</a>
+                <button class="btn btn--primario" id="btn-enviar-encuesta" type="submit">
+                  Enviar encuesta
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/encuesta.js"></script>
+</body>
+</html>

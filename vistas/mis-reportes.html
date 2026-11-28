@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis reportes — ReportaMX</title>
+  <meta name="description" content="Consulta y da seguimiento a tus reportes ciudadanos.">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-pagina="mis-reportes">
+  <div class="app">
+    <div class="velo" id="velo" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Menú lateral">
+      <div class="sidebar__marca">
+        <a class="marca marca--clara" href="/app.html" data-inicio aria-label="ReportaMX, inicio">
+          <span class="marca__icono" aria-hidden="true"><img src="/img/logo.svg" alt=""></span>
+          <span class="marca__texto">
+            <span class="marca__nombre">ReportaMX</span>
+            <span class="marca__sub">TechNova</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="sidebar__grupo" aria-label="Principal">
+        <span class="sidebar__titulo">Principal</span>
+
+        <a class="sidebar__enlace" href="/app.html" data-roles="ciudadano" data-pagina="resumen">
+          <svg class="sidebar__icono" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          Resumen
+        </a>
+
+        <a class="sidebar__enlace" href="/admin.html" data-roles="supervisor admin" data-pagina="admin">
+          <svg class="sidebar__icono" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3.5 12.5h4l2 3h5l2-3h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5.5 5.5h13l2 7v5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17.5v-5l2-7Z" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          Bandeja operativa
+        </a>
+
+        <a class="sidebar__enlace" href="/mapa.html" data-pagina="mapa">
+          <svg class="sidebar__icono" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 21s6.5-4.8 6.5-10.2a6.5 6.5 0 1 0-13 0C5.5 16.2 12 21 12 21Z" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="10.6" r="2.2" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          Mapa de colonia
+        </a>
+
+        <a class="sidebar__enlace" href="/mis-reportes.html" data-roles="ciudadano" data-pagina="mis-reportes">
+          <svg class="sidebar__icono" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M14 3.5V8h4M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Mis reportes
+        </a>
+
+        <a class="sidebar__enlace" href="/reporte-nuevo.html" data-roles="ciudadano" data-pagina="reporte-nuevo">
+          <svg class="sidebar__icono" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Crear reporte
+        </a>
+      </nav>
+
+      <nav class="sidebar__grupo" data-roles="supervisor admin" aria-label="Gestión">
+        <span class="sidebar__titulo">Gestión</span>
+
+        <a class="sidebar__enlace" href="/admin-metricas.html" data-roles="supervisor admin" data-pagina="admin-metricas">
+          <svg class="sidebar__icono" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Métricas
+        </a>
+      </nav>
+
+      <nav class="sidebar__grupo" aria-label="Cuenta">
+        <span class="sidebar__titulo">Cuenta</span>
+
+        <a class="sidebar__enlace" href="/notificaciones.html" data-pagina="notificaciones">
+          <svg class="sidebar__icono" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 8.5a6 6 0 1 0-12 0c0 7-2.5 7-2.5 7h17S18 15.5 18 8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M10 19.5a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Notificaciones
+        </a>
+      </nav>
+
+    </aside>
+
+    <div class="principal">
+      <header class="topbar">
+        <div class="topbar__izquierda">
+          <button class="boton-menu" id="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div>
+            <p class="topbar__titulo">Mis reportes</p>
+            <p class="topbar__subtitulo">Historial y seguimiento de tus reportes</p>
+          </div>
+        </div>
+
+        <div class="topbar__derecha">
+          <div class="usuario-chip" title="Cuenta autenticada">
+            <span class="usuario-chip__iniciales" id="usuario-iniciales">··</span>
+            <span class="usuario-chip__datos">
+              <span class="usuario-chip__nombre" id="usuario-nombre">Cargando…</span>
+              <span class="usuario-chip__rol" id="usuario-rol">—</span>
+            </span>
+          </div>
+          <button class="btn btn--secundario btn--chico" id="btn-logout" type="button">Salir</button>
+        </div>
+      </header>
+
+      <main class="contenido">
+        <div class="alerta alerta--error" id="aviso" role="alert" aria-live="polite" hidden></div>
+
+        <div class="encabezado-pagina">
+          <div>
+            <h1>Tus reportes</h1>
+          </div>
+          <div class="encabezado-pagina__acciones">
+            <a class="btn btn--primario btn--chico" href="/reporte-nuevo.html">Crear reporte</a>
+          </div>
+        </div>
+
+        <section class="panel" id="panel-cancelar" hidden aria-live="polite">
+          <div class="panel__cabecera">
+            <h2>Cancelar <span id="cancelar-folio">—</span></h2>
+            <button class="btn btn--fantasma btn--chico" id="btn-cerrar-cancelar" type="button">Cerrar</button>
+          </div>
+          <div class="panel__cuerpo">
+            <p class="texto-suave" style="margin-top:0">
+              La cancelación es definitiva. Cuéntanos brevemente por qué ya no
+              necesitas este reporte.
+            </p>
+            <div class="campo" data-campo="comentario_justificacion">
+              <label for="motivo-cancelacion">Motivo de cancelación</label>
+              <textarea id="motivo-cancelacion" maxlength="1000"
+                placeholder="Ej. El problema ya fue reparado por la colonia."></textarea>
+              <span class="campo__ayuda">Entre 3 y 1000 caracteres.</span>
+              <span class="campo__error" id="error-cancelacion"></span>
+            </div>
+            <div class="acciones-formulario" style="padding:0;background:transparent;border-top:0">
+              <button class="btn btn--secundario" id="btn-volver-cancelar" type="button">Volver</button>
+              <button class="btn btn--peligro" id="btn-confirmar-cancelar" type="button">Sí, cancelar reporte</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Listado de reportes">
+          <form class="filtros-barra" id="form-filtros" method="get">
+            <div class="campo campo--busqueda">
+              <label for="busqueda">Buscar</label>
+              <input id="busqueda" name="q" type="search" maxlength="150"
+                placeholder="Folio o título del reporte" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="filtro-estatus">Estatus</label>
+              <select id="filtro-estatus" name="estatus">
+                <option value="">Todos</option>
+                <option value="abierto">Abierto</option>
+                <option value="en_proceso">En proceso</option>
+                <option value="resuelto">Resuelto</option>
+                <option value="cancelado">Cancelado</option>
+              </select>
+            </div>
+            <div class="filtros-barra__acciones">
+              <button class="btn btn--secundario btn--chico" id="btn-limpiar" type="button">Limpiar</button>
+              <button class="btn btn--primario btn--chico" type="submit">Buscar</button>
+            </div>
+          </form>
+
+          <div class="contador-resultados" id="contador-resultados" aria-live="polite">
+            Cargando reportes…
+          </div>
+
+          <div class="estado-carga" id="cargando">
+            <span class="cargando" aria-hidden="true"></span>
+            Cargando reportes…
+          </div>
+
+          <div class="tabla-envoltura" id="tabla-envoltura" hidden>
+            <table class="tabla" aria-label="Mis reportes">
+              <thead>
+                <tr>
+                  <th scope="col">Folio</th>
+                  <th scope="col">Título y zona</th>
+                  <th scope="col">Categoría</th>
+                  <th scope="col">Estatus</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="filas-reportes"></tbody>
+            </table>
+          </div>
+
+          <div class="vacio" id="vacio" hidden>
+            <div class="vacio__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M14 3.5V8h4M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 id="vacio-titulo">Aún no tienes reportes</h3>
+            <p id="vacio-texto">
+              Cuando crees tu primer reporte aparecerá aquí con su folio y
+              estatus.
+            </p>
+            <a class="btn btn--primario btn--chico" id="vacio-accion" href="/reporte-nuevo.html">
+              Crear mi primer reporte
+            </a>
+          </div>
+
+          <div class="paginacion" id="paginacion" hidden>
+            <span id="paginacion-info">—</span>
+            <div class="paginacion__botones">
+              <button class="btn btn--secundario btn--chico" id="btn-anterior" type="button">Anterior</button>
+              <button class="btn btn--secundario btn--chico" id="btn-siguiente" type="button">Siguiente</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/mis-reportes.js"></script>
+</body>
+</html>

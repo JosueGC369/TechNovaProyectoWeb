@@ -1,0 +1,13 @@
+node_modules
+.env
+.env.*
+uploads
+docs
+postman
+scripts
+test
+tests
+*.zip
+*.log
+.vscode
+.idea

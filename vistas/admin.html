@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bandeja operativa — ReportaMX</title>
+  <meta name="description" content="Bandeja operativa de reportes para supervisores y administradores.">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-pagina="admin">
+  <div class="app">
+    <div class="velo" id="velo" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Menú lateral"></aside>
+
+    <div class="principal">
+      <header class="topbar">
+        <div class="topbar__izquierda">
+          <button class="boton-menu" id="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div>
+            <p class="topbar__titulo">Bandeja operativa</p>
+          </div>
+        </div>
+
+        <div class="topbar__derecha">
+          <div class="usuario-chip" title="Cuenta autenticada">
+            <span class="usuario-chip__iniciales" id="usuario-iniciales">··</span>
+            <span class="usuario-chip__datos">
+              <span class="usuario-chip__nombre" id="usuario-nombre">Cargando…</span>
+              <span class="usuario-chip__rol" id="usuario-rol">—</span>
+            </span>
+          </div>
+          <button class="btn btn--secundario btn--chico" id="btn-logout" type="button">Salir</button>
+        </div>
+      </header>
+
+      <main class="contenido">
+        <div class="alerta alerta--error" id="aviso" role="alert" aria-live="polite" hidden></div>
+
+        <div class="encabezado-pagina">
+          <div>
+            <h1>Reportes de la ciudad</h1>
+          </div>
+          <div class="encabezado-pagina__acciones">
+            <a class="btn btn--secundario btn--chico" href="/admin-metricas.html">Ver métricas</a>
+          </div>
+        </div>
+
+        <section class="metricas" aria-label="Resumen operativo">
+          <article class="tarjeta metrica">
+            <span class="metrica__etiqueta">Abiertos</span>
+            <strong class="metrica__valor" id="metrica-abiertos">—</strong>
+            <span class="metrica__nota">sin cuadrilla asignada</span>
+          </article>
+          <article class="tarjeta metrica">
+            <span class="metrica__etiqueta">En proceso</span>
+            <strong class="metrica__valor" id="metrica-en-proceso">—</strong>
+            <span class="metrica__nota">con atención en curso</span>
+          </article>
+          <article class="tarjeta metrica">
+            <span class="metrica__etiqueta">Resueltos</span>
+            <strong class="metrica__valor" id="metrica-resueltos">—</strong>
+            <span class="metrica__nota">con evidencia de cierre</span>
+          </article>
+        </section>
+
+        <section class="panel" aria-label="Listado operativo">
+          <form class="filtros-barra" id="form-filtros">
+            <div class="campo campo--busqueda">
+              <label for="busqueda">Buscar</label>
+              <input id="busqueda" name="q" type="search" maxlength="150"
+                placeholder="Folio, título o colonia" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="filtro-estatus">Estatus</label>
+              <select id="filtro-estatus" name="estatus">
+                <option value="">Todos</option>
+                <option value="abierto">Abierto</option>
+                <option value="en_proceso">En proceso</option>
+                <option value="resuelto">Resuelto</option>
+                <option value="cancelado">Cancelado</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="filtro-riesgo">Riesgo</label>
+              <select id="filtro-riesgo" name="nivel_riesgo">
+                <option value="">Todos</option>
+                <option value="bajo">Bajo</option>
+                <option value="medio">Medio</option>
+                <option value="alto">Alto</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="filtro-categoria">Categoría</label>
+              <select id="filtro-categoria" name="categoria">
+                <option value="">Todas</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="filtro-colonia">Colonia</label>
+              <input id="filtro-colonia" name="colonia" type="text" maxlength="100"
+                placeholder="Ej. Centro" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="filtro-orden">Orden</label>
+              <select id="filtro-orden" name="orden">
+                <option value="prioridad">Prioridad</option>
+                <option value="fecha">Más reciente</option>
+              </select>
+            </div>
+            <div class="filtros-barra__acciones">
+              <button class="btn btn--secundario btn--chico" id="btn-limpiar" type="button">Limpiar</button>
+              <button class="btn btn--primario btn--chico" type="submit">Buscar</button>
+            </div>
+          </form>
+
+          <div class="contador-resultados" id="contador-resultados" aria-live="polite">
+            Cargando reportes…
+          </div>
+
+          <div class="estado-carga" id="cargando">
+            <span class="cargando" aria-hidden="true"></span>
+            Cargando bandeja…
+          </div>
+
+          <div class="tabla-envoltura" id="tabla-envoltura" hidden>
+            <table class="tabla" aria-label="Reportes operativos">
+              <thead>
+                <tr>
+                  <th scope="col">Folio</th>
+                  <th scope="col">Reporte y zona</th>
+                  <th scope="col">Categoría</th>
+                  <th scope="col">Estatus</th>
+                  <th scope="col">Riesgo</th>
+                  <th scope="col">Cuadrilla</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="filas-reportes"></tbody>
+            </table>
+          </div>
+
+          <div class="vacio" id="vacio" hidden>
+            <div class="vacio__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M3.5 12.5h4l2 3h5l2-3h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5.5 5.5h13l2 7v5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17.5v-5l2-7Z" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <h3>Sin reportes con estos filtros</h3>
+            <p>Prueba con otro estatus, riesgo o búsqueda.</p>
+            <a class="btn btn--secundario btn--chico" href="/admin.html">Limpiar filtros</a>
+          </div>
+
+          <div class="paginacion" id="paginacion" hidden>
+            <span id="paginacion-info">—</span>
+            <div class="paginacion__botones">
+              <button class="btn btn--secundario btn--chico" id="btn-anterior" type="button">Anterior</button>
+              <button class="btn btn--secundario btn--chico" id="btn-siguiente" type="button">Siguiente</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

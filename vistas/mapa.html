@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa de colonia — ReportaMX</title>
+  <meta name="description" content="Mapa agregado de reportes ciudadanos y búsqueda de incidencias cercanas.">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.9.0/dist/maplibre-gl.css">
+</head>
+<body data-pagina="mapa">
+  <a class="salto-lectura" href="#contenido">Saltar al contenido</a>
+  <div class="app">
+    <div class="velo" id="velo" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Menú lateral"></aside>
+    <div class="principal">
+      <header class="topbar">
+        <div class="topbar__izquierda">
+          <button class="boton-menu" id="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div>
+            <p class="topbar__titulo">Mapa de colonia</p>
+            <p class="topbar__subtitulo">Reportes activos por zona</p>
+          </div>
+        </div>
+        <div class="topbar__derecha">
+          <div class="usuario-chip" title="Cuenta autenticada">
+            <span class="usuario-chip__iniciales" id="usuario-iniciales">··</span>
+            <span class="usuario-chip__datos">
+              <span class="usuario-chip__nombre" id="usuario-nombre">Cargando…</span>
+              <span class="usuario-chip__rol" id="usuario-rol">—</span>
+            </span>
+          </div>
+          <button class="btn btn--secundario btn--chico" id="btn-logout" type="button">Salir</button>
+        </div>
+      </header>
+      <main id="contenido" class="mapa-publico">
+        <div class="alerta alerta--error" id="aviso" role="alert" aria-live="polite" hidden></div>
+    <div class="contenedor">
+      <div class="encabezado-pagina">
+        <div>
+          <h1>Mapa de tu colonia</h1>
+        </div>
+        <div class="encabezado-pagina__acciones">
+          <a class="btn btn--secundario btn--chico" href="/reporte-nuevo.html" data-roles="ciudadano">Reportar un problema</a>
+        </div>
+      </div>
+
+      <section class="panel" aria-label="Filtros del mapa">
+        <form class="filtros-barra" id="form-mapa">
+          <div class="campo campo--busqueda">
+            <label for="filtro-colonia">Colonia</label>
+            <input id="filtro-colonia" name="colonia" type="text" maxlength="100"
+              placeholder="Ej. Centro" autocomplete="off">
+          </div>
+          <div class="campo">
+            <label for="filtro-categoria">Categoría</label>
+            <select id="filtro-categoria" name="categoria">
+              <option value="">Todas</option>
+            </select>
+          </div>
+          <div class="filtros-barra__acciones">
+            <button class="btn btn--secundario btn--chico" id="btn-ubicacion" type="button">
+              Buscar cerca de mí
+            </button>
+            <button class="btn btn--primario btn--chico" type="submit">Filtrar mapa</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="mapa-grid">
+        <section class="panel mapa-panel" aria-label="Mapa agregado">
+          <div class="mapa-panel__cabecera">
+            <div>
+              <h2>Reportes por zona</h2>
+              <p class="texto-suave" id="mapa-estado">Cargando mapa…</p>
+            </div>
+            <div class="leyenda" aria-label="Leyenda de intensidad">
+              <span>Menos</span>
+              <i class="leyenda__punto leyenda__punto--baja"></i>
+              <i class="leyenda__punto leyenda__punto--media"></i>
+              <i class="leyenda__punto leyenda__punto--alta"></i>
+              <span>Más</span>
+            </div>
+          </div>
+          <div class="mapa-contenedor" id="mapa" role="application" aria-label="Mapa de reportes agregados"></div>
+          <div class="mapa-fallback" id="mapa-fallback" hidden aria-label="Vista esquemática del mapa"></div>
+          <div class="mapa-panel__pie">
+            <span>
+              Coordenadas redondeadas a 2 decimales. No se muestran reportes
+              individuales ni cancelados.
+            </span>
+          </div>
+        </section>
+
+        <aside class="panel mapa-lateral" aria-label="Reportes cerca de ti">
+          <div class="panel__cabecera">
+            <h2>Cerca de ti</h2>
+            <span class="badge" id="cercanos-contador">0</span>
+          </div>
+          <div class="panel__cuerpo">
+            <p class="texto-suave" id="cercanos-estado">
+              Usa “Buscar cerca de mí” para ver incidencias activas en un radio
+              de 1 km.
+            </p>
+            <div class="cercanos" id="cercanos-lista"></div>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@5.9.0/dist/maplibre-gl.js"></script>
+  <script type="module" src="/js/mapa.js"></script>
+</body>
+</html>

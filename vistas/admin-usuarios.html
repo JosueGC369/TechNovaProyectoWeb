@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usuarios — ReportaMX</title>
+  <meta name="description" content="Administración de cuentas de ReportaMX.">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-pagina="admin-usuarios">
+  <div class="app">
+    <div class="velo" id="velo" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Menú lateral"></aside>
+
+    <div class="principal">
+      <header class="topbar">
+        <div class="topbar__izquierda">
+          <button class="boton-menu" id="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div>
+            <p class="topbar__titulo">Usuarios</p>
+            <p class="topbar__subtitulo">Roles, estados y cuentas</p>
+          </div>
+        </div>
+
+        <div class="topbar__derecha">
+          <div class="usuario-chip" title="Cuenta autenticada">
+            <span class="usuario-chip__iniciales" id="usuario-iniciales">··</span>
+            <span class="usuario-chip__datos">
+              <span class="usuario-chip__nombre" id="usuario-nombre">Cargando…</span>
+              <span class="usuario-chip__rol" id="usuario-rol">—</span>
+            </span>
+          </div>
+          <button class="btn btn--secundario btn--chico" id="btn-logout" type="button">Salir</button>
+        </div>
+      </header>
+
+      <main class="contenido">
+        <div class="alerta alerta--error" id="aviso" role="alert" aria-live="polite" hidden></div>
+
+        <div class="encabezado-pagina">
+          <div>
+            <h1>Cuentas de la plataforma</h1>
+            <p>
+              Cambia roles, activa o suspende cuentas. Las cuentas con reportes
+              no se eliminan: se suspenden para conservar la trazabilidad.
+            </p>
+          </div>
+        </div>
+
+        <section class="panel" id="panel-usuario" hidden aria-live="polite">
+          <div class="panel__cabecera">
+            <div>
+              <h2 id="panel-usuario-nombre">—</h2>
+              <p class="texto-suave" id="panel-usuario-correo">—</p>
+            </div>
+            <button class="btn btn--fantasma btn--chico" id="btn-cerrar-usuario" type="button">Cerrar</button>
+          </div>
+          <div class="panel__cuerpo">
+            <div class="fila-campos">
+              <div class="campo">
+                <label for="select-rol">Rol</label>
+                <select id="select-rol">
+                  <option value="ciudadano">Ciudadano</option>
+                  <option value="supervisor">Supervisor</option>
+                  <option value="admin">Administrador</option>
+                </select>
+                <span class="campo__ayuda" id="ayuda-rol">
+                  El rol define los módulos a los que puede entrar.
+                </span>
+              </div>
+              <div class="campo">
+                <label for="select-estado">Estado de la cuenta</label>
+                <select id="select-estado">
+                  <option value="activo">Activo</option>
+                  <option value="pendiente">Pendiente</option>
+                  <option value="suspendido">Suspendido</option>
+                </select>
+                <span class="campo__ayuda" id="ayuda-estado">
+                  Una cuenta suspendida no puede iniciar sesión.
+                </span>
+              </div>
+            </div>
+
+            <div class="acciones-formulario" style="padding:0;background:transparent;border-top:0">
+              <button class="btn btn--primario btn--chico" id="btn-guardar-usuario" type="button">
+                Guardar cambios
+              </button>
+              <button class="btn btn--peligro btn--chico" id="btn-suspender-usuario" type="button">
+                Dar de baja
+              </button>
+            </div>
+
+            <div class="alerta alerta--info" id="baja-confirmacion" hidden>
+              <div>
+                <strong>¿Dar de baja esta cuenta?</strong>
+                La cuenta quedará suspendida y no podrá iniciar sesión. Sus
+                reportes se conservan.
+                <div class="duplicados__pie" style="border-top:0;padding-top:10px">
+                  <button class="btn btn--peligro btn--chico" id="btn-confirmar-baja" type="button">
+                    Sí, suspender cuenta
+                  </button>
+                  <button class="btn btn--secundario btn--chico" id="btn-cancelar-baja" type="button">
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Listado de usuarios">
+          <form class="filtros-barra" id="form-filtros">
+            <div class="campo campo--busqueda">
+              <label for="busqueda">Buscar</label>
+              <input id="busqueda" name="q" type="search" maxlength="150"
+                placeholder="Nombre o correo" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="filtro-rol">Rol</label>
+              <select id="filtro-rol" name="rol">
+                <option value="">Todos</option>
+                <option value="ciudadano">Ciudadano</option>
+                <option value="supervisor">Supervisor</option>
+                <option value="admin">Administrador</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="filtro-estado">Estado</label>
+              <select id="filtro-estado" name="estado">
+                <option value="">Todos</option>
+                <option value="activo">Activo</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="suspendido">Suspendido</option>
+              </select>
+            </div>
+            <div class="filtros-barra__acciones">
+              <button class="btn btn--secundario btn--chico" id="btn-limpiar" type="button">Limpiar</button>
+              <button class="btn btn--primario btn--chico" type="submit">Buscar</button>
+            </div>
+          </form>
+
+          <div class="contador-resultados" id="contador-resultados" aria-live="polite">
+            Cargando usuarios…
+          </div>
+
+          <div class="estado-carga" id="cargando">
+            <span class="cargando" aria-hidden="true"></span>
+            Cargando usuarios…
+          </div>
+
+          <div class="tabla-envoltura" id="tabla-envoltura" hidden>
+            <table class="tabla" aria-label="Usuarios">
+              <thead>
+                <tr>
+                  <th scope="col">Nombre y correo</th>
+                  <th scope="col">Rol</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col">Correo verificado</th>
+                  <th scope="col">Registro</th>
+                  <th scope="col">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="filas-usuarios"></tbody>
+            </table>
+          </div>
+
+          <div class="vacio" id="vacio" hidden>
+            <div class="vacio__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M5 20c.7-3.5 3.2-5.4 7-5.4s6.3 1.9 7 5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Sin usuarios con estos filtros</h3>
+            <p>Cambia la búsqueda, el rol o el estado.</p>
+            <a class="btn btn--secundario btn--chico" href="/admin-usuarios.html">Limpiar filtros</a>
+          </div>
+
+          <div class="paginacion" id="paginacion" hidden>
+            <span id="paginacion-info">—</span>
+            <div class="paginacion__botones">
+              <button class="btn btn--secundario btn--chico" id="btn-anterior" type="button">Anterior</button>
+              <button class="btn btn--secundario btn--chico" id="btn-siguiente" type="button">Siguiente</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/admin-usuarios.js"></script>
+</body>
+</html>

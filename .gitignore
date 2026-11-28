@@ -1,0 +1,30 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (nunca subir credenciales)
+.env
+.env.*
+!.env.example
+!.env.supabase.example
+
+# Archivos subidos por los usuarios
+uploads/*
+!uploads/.gitkeep
+
+# Registros y temporales
+logs/
+*.log
+npm-debug.log*
+coverage/
+tmp/
+.cache/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+.vercel
+.env*

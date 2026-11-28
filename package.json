@@ -1,0 +1,42 @@
+{
+    "name":  "reportamx",
+    "version":  "1.0.0",
+    "private":  true,
+    "description":  "ReportaMX â€” reportes ciudadanos de infraestructura urbana (TechNova)",
+    "type":  "module",
+    "main":  "server.js",
+    "engines":  {
+                    "node":  "\u003e=20.19"
+                },
+    "overrides":  {
+                      "express-mysql-session":  {
+                                                    "mysql2":  "3.24.6"
+                                                }
+                  },
+    "scripts":  {
+                    "dev":  "node --watch server.js",
+                    "start":  "node server.js",
+                    "db:init":  "node src/db/init.js",
+                    "db:seed":  "node src/db/seed.js",
+                    "db:pg:local":  "node scripts/pg-local-server.js",
+                    "supabase:setup":  "node scripts/setup-supabase.js"
+                },
+    "dependencies":  {
+                         "@supabase/supabase-js":  "^2.119.2",
+                         "bcryptjs":  "^3.0.3",
+                         "connect-pg-simple":  "^10.0.0",
+                         "dotenv":  "^18.0.10",
+                         "express":  "^5.3.0",
+                         "express-mysql-session":  "^3.0.3",
+                         "express-rate-limit":  "^8.7.5",
+                         "express-session":  "^1.19.0",
+                         "helmet":  "^8.3.0",
+                         "multer":  "^2.5.0",
+                         "mysql2":  "^3.24.6",
+                         "pg":  "^8.23.1"
+                     },
+    "devDependencies":  {
+                            "@electric-sql/pglite":  "^0.6.0",
+                            "pglite-server":  "^0.1.5"
+                        }
+}

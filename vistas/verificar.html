@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verificar correo — ReportaMX</title>
+  <meta name="description" content="Verifica el correo de tu cuenta de ReportaMX.">
+  <link rel="stylesheet" href="/css/base.css">
+</head>
+<body>
+  <main class="estado-centrado">
+    <div class="tarjeta caja-centrada">
+      <a class="marca" href="/" aria-label="ReportaMX, inicio">
+        <span class="marca__icono" aria-hidden="true"><img src="/img/logo.svg" alt=""></span>
+        <span class="marca__texto">
+          <span class="marca__nombre">ReportaMX</span>
+          <span class="marca__sub">TechNova</span>
+        </span>
+      </a>
+
+      <div id="vista-cargando">
+        <div class="estado-caja__icono estado-caja__icono--info" aria-hidden="true">
+          <span class="cargando" style="border-color:rgba(146,64,14,.25);border-top-color:#92400e"></span>
+        </div>
+        <h1 class="auth__titulo">Verificando tu correo</h1>
+        <p class="auth__subtitulo">Estamos validando el enlace. Esto toma solo un momento.</p>
+      </div>
+
+      <div id="vista-exito" hidden>
+        <div class="estado-caja__icono estado-caja__icono--exito" aria-hidden="true">✓</div>
+        <h1 class="auth__titulo">Correo verificado</h1>
+        <p class="auth__subtitulo">Tu cuenta quedó activa. Ya puedes iniciar sesión.</p>
+        <a class="btn btn--primario btn--bloque" href="/login.html">Iniciar sesión</a>
+      </div>
+
+      <div id="vista-error" hidden>
+        <div class="estado-caja__icono estado-caja__icono--error" aria-hidden="true">!</div>
+        <h1 class="auth__titulo">No pudimos verificar el enlace</h1>
+        <p class="auth__subtitulo" id="mensaje-error">
+          El enlace venció o ya fue utilizado. Solicita uno nuevo.
+        </p>
+
+        <div class="alerta alerta--error" id="aviso" role="alert" aria-live="polite" hidden></div>
+
+        <form id="form-reenviar" method="post" novalidate>
+          <div class="campo" data-campo="correo">
+            <label for="correo">Correo de la cuenta</label>
+            <input
+              id="correo"
+              name="correo"
+              type="email"
+              autocomplete="email"
+              maxlength="150"
+              placeholder="tu@correo.mx"
+              required
+            >
+            <p class="campo__error" data-error="correo" aria-live="polite"></p>
+          </div>
+          <button class="btn btn--secundario btn--bloque" type="submit" id="btn-reenviar">
+            Reenviar enlace
+          </button>
+        </form>
+
+        <p class="auth__pie">
+          <a href="/login.html">Volver a iniciar sesión</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/verificar.js"></script>
+</body>
+</html>

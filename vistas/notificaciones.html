@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notificaciones — ReportaMX</title>
+  <meta name="description" content="Notificaciones y avisos de tus reportes en ReportaMX.">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-pagina="notificaciones">
+  <div class="app">
+    <div class="velo" id="velo" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Menú lateral"></aside>
+
+    <div class="principal">
+      <header class="topbar">
+        <div class="topbar__izquierda">
+          <button class="boton-menu" id="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div>
+            <p class="topbar__titulo">Notificaciones</p>
+            <p class="topbar__subtitulo">Avisos de tus reportes</p>
+          </div>
+        </div>
+
+        <div class="topbar__derecha">
+          <div class="usuario-chip" title="Cuenta autenticada">
+            <span class="usuario-chip__iniciales" id="usuario-iniciales">··</span>
+            <span class="usuario-chip__datos">
+              <span class="usuario-chip__nombre" id="usuario-nombre">Cargando…</span>
+              <span class="usuario-chip__rol" id="usuario-rol">—</span>
+            </span>
+          </div>
+          <button class="btn btn--secundario btn--chico" id="btn-logout" type="button">Salir</button>
+        </div>
+      </header>
+
+      <main class="contenido">
+        <div class="alerta alerta--error" id="aviso" role="alert" aria-live="polite" hidden></div>
+
+        <div class="encabezado-pagina">
+          <div>
+            <h1>Tus avisos</h1>
+          </div>
+          <div class="encabezado-pagina__acciones">
+            <button class="btn btn--secundario btn--chico" id="btn-marcar-todas" type="button">
+              Marcar todas como leídas
+            </button>
+          </div>
+        </div>
+
+        <section class="panel" aria-label="Listado de notificaciones">
+          <div class="filtros-barra">
+            <div class="campo">
+              <label for="filtro-leidas">Mostrar</label>
+              <select id="filtro-leidas">
+                <option value="">Todas</option>
+                <option value="false">No leídas</option>
+                <option value="true">Leídas</option>
+              </select>
+            </div>
+            <div class="filtros-barra__acciones">
+              <span class="badge badge--ambar" id="contador-no-leidas">0 sin leer</span>
+            </div>
+          </div>
+
+          <div class="estado-carga" id="cargando">
+            <span class="cargando" aria-hidden="true"></span>
+            Cargando notificaciones…
+          </div>
+
+          <div class="notificaciones" id="lista-notificaciones" hidden></div>
+
+          <div class="vacio" id="vacio" hidden>
+            <div class="vacio__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M18 8.5a6 6 0 1 0-12 0c0 7-2.5 7-2.5 7h17S18 15.5 18 8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M10 19.5a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>No hay notificaciones</h3>
+            <p>Cuando cambie el estatus de un reporte, aparecerá aquí.</p>
+            <a class="btn btn--secundario btn--chico" href="/app.html" data-inicio>Volver al inicio</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/notificaciones.js"></script>
+</body>
+</html>
