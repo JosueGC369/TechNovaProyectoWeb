@@ -237,8 +237,16 @@ function pintarMapa(celdasMapa) {
   }
 
   if (celdasMapa.length > 0) {
+    // Encuadra primero las zonas cercanas a la ciudad. Un reporte con
+    // coordenadas lejanas no debe alejar el mapa de la colonia.
+    const cercanas = celdasMapa.filter(
+      (celda) =>
+        Math.abs(celda.lat - CENTRO[0]) <= 0.75 &&
+        Math.abs(celda.lng - CENTRO[1]) <= 1
+    );
+    const paraEncuadrar = cercanas.length > 0 ? cercanas : celdasMapa;
     const limites = new maplibregl.LngLatBounds();
-    for (const celda of celdasMapa) limites.extend([celda.lng, celda.lat]);
+    for (const celda of paraEncuadrar) limites.extend([celda.lng, celda.lat]);
     mapa.fitBounds(limites, { padding: 60, maxZoom: 14, duration: 0 });
   } else {
     mapa.jumpTo({ center: [CENTRO[1], CENTRO[0]], zoom: 11.2 });
