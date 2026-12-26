@@ -14,6 +14,16 @@ export function verificarOrigen(req, res, next) {
     return next();
   }
 
+  if (req.get('sec-fetch-site') === 'cross-site') {
+    return next(
+      new ErrorHttp(
+        403,
+        'FORBIDDEN',
+        'El origen de la petición no está permitido.'
+      )
+    );
+  }
+
   const origen = req.get('origin');
 
   if (!origen) return next();

@@ -79,6 +79,15 @@ export async function crearApp() {
   app.disable('x-powered-by');
   if (env.produccion) app.set('trust proxy', 1);
 
+  app.use((req, res, next) => {
+    if (req.path === '/health' || req.path === '/api' || req.path.startsWith('/api/')) {
+      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('Pragma', 'no-cache');
+    }
+
+    next();
+  });
+
   app.use(
     helmet({
       contentSecurityPolicy: {
