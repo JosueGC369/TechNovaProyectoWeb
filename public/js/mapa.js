@@ -454,9 +454,9 @@ formMapa.addEventListener('submit', (evento) => {
 
 btnUbicacion.addEventListener('click', buscarCerca);
 
+const cargaMapa = Promise.all([cargarCategorias(), cargarMapa()]);
 const usuarioActual = await iniciarPanel();
 if (usuarioActual) {
   usuario = usuarioActual;
-  await cargarCategorias();
-  await cargarMapa();
+  await cargaMapa;
 }

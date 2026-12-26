@@ -71,7 +71,7 @@ const RUTA_VISTAS = path.join(env.raiz, 'vistas');
 const RUTA_PUBLICA = path.join(env.raiz, 'public');
 
 export async function crearApp() {
-  const { store, cerrar } = crearAlmacenSesiones();
+  const { store, cerrar } = await crearAlmacenSesiones();
   const app = express();
 
   await mkdir(env.uploadDir, { recursive: true }).catch(() => {});
@@ -133,7 +133,7 @@ export async function crearApp() {
       store,
       resave: false,
       saveUninitialized: false,
-      rolling: true,
+      rolling: false,
       cookie: {
         httpOnly: true,
         sameSite: 'lax',

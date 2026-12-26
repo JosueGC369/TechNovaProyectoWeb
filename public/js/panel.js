@@ -115,6 +115,8 @@ export async function iniciarPanel({ avisoId = 'aviso' } = {}) {
     window.location.replace('/login.html');
   });
 
+  cargarContadorNotificaciones();
+
   try {
     const datos = await api('/api/auth/me');
     const usuario = datos.data.usuario;
@@ -122,7 +124,6 @@ export async function iniciarPanel({ avisoId = 'aviso' } = {}) {
     document.dispatchEvent(
       new CustomEvent('usuario-listo', { detail: { usuario } })
     );
-    cargarContadorNotificaciones();
     return usuario;
   } catch (error) {
     if (error.estado === 401) {

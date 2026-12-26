@@ -188,6 +188,7 @@ async function guardarTiempo(categoria, entrada, boton) {
   }
 }
 
+const cargaInicial = Promise.all([cargarMetricas(), cargarCategorias()]);
 usuarioActual = await iniciarPanel({ avisoId: 'aviso' });
 
 if (usuarioActual) {
@@ -196,7 +197,7 @@ if (usuarioActual) {
   } else {
     try {
       ocultarAviso(aviso);
-      await Promise.all([cargarMetricas(), cargarCategorias()]);
+      await cargaInicial;
     } catch (error) {
       mostrarAviso(
         aviso,

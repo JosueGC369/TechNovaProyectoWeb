@@ -172,15 +172,11 @@ export async function login(req, res) {
   }
 
   await regenerarSesion(req);
-  req.session.usuario = {
-    id: usuario.id,
-    nombre: usuario.nombre,
-    correo: usuario.correo,
-    rol: usuario.rol
-  };
+  const dto = Usuarios.aDTO(usuario);
+  req.session.usuario = dto;
   await guardarSesion(req);
 
-  return ok(res, { usuario: Usuarios.aDTO(usuario) });
+  return ok(res, { usuario: dto });
 }
 
 export async function logout(req, res) {
@@ -190,26 +186,7 @@ export async function logout(req, res) {
 }
 
 export async function me(req, res) {
-  const usuario = await Usuarios.buscarPorId(req.session.usuario.id);
-
-  if (!usuario || usuario.estado !== 'activo') {
-    await destruirSesion(req);
-    res.clearCookie(env.sesion.nombre, opcionesCookie());
-    throw new ErrorHttp(
-      401,
-      'AUTH_REQUIRED',
-      'La sesión ya no es válida. Inicia sesión de nuevo.'
-    );
-  }
-
-  req.session.usuario = {
-    id: usuario.id,
-    nombre: usuario.nombre,
-    correo: usuario.correo,
-    rol: usuario.rol
-  };
-
-  return ok(res, { usuario: Usuarios.aDTO(usuario) });
+  return ok(res, { usuario: req.session.usuario });
 }
 
 export async function cambiarPassword(req, res) {

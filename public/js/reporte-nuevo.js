@@ -563,6 +563,7 @@ window.addEventListener('beforeunload', () => {
   for (const url of urls.values()) URL.revokeObjectURL(url);
 });
 
+const cargaInicial = cargarCategorias();
 const usuario = await iniciarPanel({ avisoId: 'aviso' });
 
 if (usuario) {
@@ -570,6 +571,6 @@ if (usuario) {
     window.location.replace('/admin.html');
   } else {
     conectarValidacion();
-    await cargarCategorias();
+    await cargaInicial;
   }
 }

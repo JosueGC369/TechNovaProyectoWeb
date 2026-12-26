@@ -13,29 +13,29 @@ import {
 
 const router = Router();
 
-if (!env.produccion) {
-  router.get('/demo', (req, res) =>
-    ok(res, {
-      usuarios: [
-        {
-          rol: 'Ciudadano',
-          correo: 'ciudadano@technova.mx',
-          password: 'Demo#2026'
-        },
-        {
-          rol: 'Supervisor',
-          correo: 'supervisor@technova.mx',
-          password: 'Demo#2026'
-        },
-        {
-          rol: 'Admin',
-          correo: 'admin@technova.mx',
-          password: 'Demo#2026'
-        }
-      ]
-    })
-  );
-}
+router.get('/demo', (req, res) =>
+  ok(res, {
+    usuarios: env.produccion
+      ? []
+      : [
+          {
+            rol: 'Ciudadano',
+            correo: 'ciudadano@technova.mx',
+            password: 'Demo#2026'
+          },
+          {
+            rol: 'Supervisor',
+            correo: 'supervisor@technova.mx',
+            password: 'Demo#2026'
+          },
+          {
+            rol: 'Admin',
+            correo: 'admin@technova.mx',
+            password: 'Demo#2026'
+          }
+        ]
+  })
+);
 
 router.post('/registro', limiteRegistro, auth.registro);
 router.post('/login', limiteLogin, auth.login);

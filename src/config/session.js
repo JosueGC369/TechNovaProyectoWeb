@@ -1,11 +1,9 @@
-import mysql from 'mysql2';
 import session from 'express-session';
-import crearAlmacenMySQL from 'express-mysql-session';
 import crearAlmacenPg from 'connect-pg-simple';
 import { env } from './env.js';
 import { esPostgres, pool } from './db.js';
 
-export function crearAlmacenSesiones() {
+export async function crearAlmacenSesiones() {
   if (esPostgres) {
     const PgStore = crearAlmacenPg(session);
     const store = new PgStore({
@@ -13,7 +11,8 @@ export function crearAlmacenSesiones() {
       tableName: 'sesiones',
       createTableIfMissing: false,
       ttl: Math.floor(env.sesion.maxAgeMs / 1000),
-      pruneSessionInterval: 15 * 60
+      pruneSessionInterval: 15 * 60,
+      disableTouch: true
     });
 
     return {
@@ -22,6 +21,10 @@ export function crearAlmacenSesiones() {
     };
   }
 
+  const [{ default: mysql }, { default: crearAlmacenMySQL }] = await Promise.all([
+    import('mysql2'),
+    import('express-mysql-session')
+  ]);
   const MySQLStore = crearAlmacenMySQL(session);
   const poolSesiones = mysql.createPool({
     host: env.db.host,
@@ -41,6 +44,7 @@ export function crearAlmacenSesiones() {
       clearExpired: true,
       checkExpirationInterval: 15 * 60 * 1000,
       expiration: env.sesion.maxAgeMs,
+      disableTouch: true,
       schema: {
         tableName: 'sesiones',
         columnNames: {

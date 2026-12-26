@@ -72,15 +72,19 @@ function pintarRecientes(reportes) {
   }
 }
 
-async function cargarResumen(usuario) {
-  if (usuario.rol !== 'ciudadano') return;
+const promesaResumen = Promise.all([
+  api('/api/reportes/mios/estadisticas'),
+  api('/api/reportes/mios?limit=5&page=1')
+]);
+promesaResumen.catch(() => {});
 
+const usuario = await iniciarPanel({ avisoId: 'aviso' });
+
+if (usuario && usuario.rol !== 'ciudadano') {
+  window.location.replace('/admin.html');
+} else if (usuario) {
   try {
-    const [estadisticas, recientes] = await Promise.all([
-      api('/api/reportes/mios/estadisticas'),
-      api('/api/reportes/mios?limit=5&page=1')
-    ]);
-
+    const [estadisticas, recientes] = await promesaResumen;
     pintarMetricas(estadisticas.data);
     pintarRecientes(recientes.data.reportes);
   } catch (error) {
@@ -89,12 +93,4 @@ async function cargarResumen(usuario) {
       error.message ?? 'No pudimos cargar tu resumen. Recarga la página.'
     );
   }
-}
-
-const usuario = await iniciarPanel({ avisoId: 'aviso' });
-
-if (usuario && usuario.rol !== 'ciudadano') {
-  window.location.replace('/admin.html');
-} else if (usuario) {
-  await cargarResumen(usuario);
 }

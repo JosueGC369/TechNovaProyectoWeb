@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { env } from '../config/env.js';
-import { supabase } from '../config/supabase.js';
+import { usarSupabaseStorage, obtenerSupabase } from '../config/supabase.js';
 
 const EXTENSIONES = {
   'image/jpeg': 'jpg',
@@ -61,7 +61,8 @@ export async function guardarArchivo(idReporte, archivo) {
   const nombre = `${randomUUID()}.${extension}`;
   const rutaStorage = `reportes/${idReporte}/${nombre}`;
 
-  if (supabase) {
+  if (usarSupabaseStorage()) {
+    const supabase = await obtenerSupabase();
     const { error } = await supabase.storage
       .from(env.supabase.bucket)
       .upload(rutaStorage, archivo.buffer, {
@@ -98,7 +99,7 @@ export async function guardarArchivo(idReporte, archivo) {
 export function rutaDeUrl(url) {
   if (typeof url !== 'string') return null;
 
-  if (supabase) {
+  if (usarSupabaseStorage()) {
     const marca = `/storage/v1/object/public/${env.supabase.bucket}/`;
     const indice = url.indexOf(marca);
     return indice >= 0 ? decodeURIComponent(url.slice(indice + marca.length)) : null;
@@ -114,7 +115,8 @@ export function rutaDeUrl(url) {
 }
 
 export async function eliminarArchivos(rutas = []) {
-  if (supabase) {
+  if (usarSupabaseStorage()) {
+    const supabase = await obtenerSupabase();
     const objetos = rutas
       .map((ruta) => (esRutaStorage(ruta) ? ruta : rutaDeUrl(ruta)))
       .filter(Boolean);
@@ -133,7 +135,8 @@ export async function eliminarArchivos(rutas = []) {
 export async function eliminarCarpetaReporte(idReporte) {
   const prefijo = `reportes/${idReporte}`;
 
-  if (supabase) {
+  if (usarSupabaseStorage()) {
+    const supabase = await obtenerSupabase();
     const { data } = await supabase.storage
       .from(env.supabase.bucket)
       .list(prefijo, { limit: 100 });

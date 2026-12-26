@@ -361,15 +361,17 @@ motivoCancelacion.addEventListener('input', () => {
   }
 });
 
+leerUrl();
+busqueda.value = estado.q;
+filtroEstatus.value = estado.estatus;
+const cargaInicial = cargar();
+
 const usuario = await iniciarPanel({ avisoId: 'aviso' });
 
 if (usuario) {
   if (usuario.rol !== 'ciudadano') {
     window.location.replace('/admin.html');
   } else {
-    leerUrl();
-    busqueda.value = estado.q;
-    filtroEstatus.value = estado.estatus;
-    await cargar();
+    await cargaInicial;
   }
 }
