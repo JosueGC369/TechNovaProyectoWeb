@@ -172,11 +172,15 @@ export async function login(req, res) {
   }
 
   await regenerarSesion(req);
-  const dto = Usuarios.aDTO(usuario);
-  req.session.usuario = dto;
+  req.session.usuario = {
+    id: usuario.id,
+    nombre: usuario.nombre,
+    correo: usuario.correo,
+    rol: usuario.rol
+  };
   await guardarSesion(req);
 
-  return ok(res, { usuario: dto });
+  return ok(res, { usuario: Usuarios.aDTO(usuario) });
 }
 
 export async function logout(req, res) {
@@ -186,7 +190,26 @@ export async function logout(req, res) {
 }
 
 export async function me(req, res) {
-  return ok(res, { usuario: req.session.usuario });
+  const usuario = await Usuarios.buscarPorId(req.session.usuario.id);
+
+  if (!usuario || usuario.estado !== 'activo') {
+    await destruirSesion(req);
+    res.clearCookie(env.sesion.nombre, opcionesCookie());
+    throw new ErrorHttp(
+      401,
+      'AUTH_REQUIRED',
+      'La sesión ya no es válida. Inicia sesión de nuevo.'
+    );
+  }
+
+  req.session.usuario = {
+    id: usuario.id,
+    nombre: usuario.nombre,
+    correo: usuario.correo,
+    rol: usuario.rol
+  };
+
+  return ok(res, { usuario: Usuarios.aDTO(usuario) });
 }
 
 export async function cambiarPassword(req, res) {
@@ -249,19 +272,9 @@ export async function verificarCorreo(req, res) {
   }
 
   await transaccion(async (conexion) => {
-    const [resultado] = await conexion.query(
-      'UPDATE tokens_cuenta SET usado = 1 WHERE id = ? AND usado = 0',
-      [fila.id]
-    );
-
-    if (resultado.affectedRows === 0) {
-      throw new ErrorHttp(
-        400,
-        'INVALID_OR_EXPIRED_TOKEN',
-        'El enlace venció o ya fue utilizado.'
-      );
-    }
-
+    await conexion.query('UPDATE tokens_cuenta SET usado = 1 WHERE id = ?', [
+      fila.id
+    ]);
     await conexion.query(
       `UPDATE usuarios
        SET correo_verificado = 1,

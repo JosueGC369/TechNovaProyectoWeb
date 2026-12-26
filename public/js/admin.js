@@ -322,20 +322,14 @@ btnSiguiente.addEventListener('click', () => {
   cargar();
 });
 
-leerUrl();
-sincronizarFormulario();
-const cargaInicial = Promise.all([
-  cargarCategorias(),
-  cargarMetricas(),
-  cargar()
-]);
-
 const usuario = await iniciarPanel({ avisoId: 'aviso' });
 
 if (usuario) {
   if (!['supervisor', 'admin'].includes(usuario.rol)) {
     window.location.replace('/app.html');
   } else {
-    await cargaInicial;
+    leerUrl();
+    sincronizarFormulario();
+    await Promise.all([cargarCategorias(), cargarMetricas(), cargar()]);
   }
 }

@@ -623,7 +623,9 @@ motivoCancelacion.addEventListener('input', () => {
 usuarioActual = await iniciarPanel({ avisoId: 'aviso' });
 
 if (usuarioActual) {
-  const catalogos =
-    usuarioActual.rol !== 'ciudadano' ? cargarCatalogosStaff() : null;
-  await Promise.all([catalogos, cargar()]);
+  if (usuarioActual.rol !== 'ciudadano') {
+    await cargarCatalogosStaff();
+  }
+
+  await cargar();
 }

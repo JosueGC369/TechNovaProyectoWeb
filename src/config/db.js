@@ -1,3 +1,4 @@
+import mysql from 'mysql2/promise';
 import pg from 'pg';
 import { env } from './env.js';
 
@@ -12,31 +13,22 @@ function crearPoolPostgres() {
   const cadena = process.env.DATABASE_URL;
   const sinSSL = /sslmode=disable/i.test(cadena);
 
-  const pool = new Pool({
+  return new Pool({
     connectionString: cadena,
     ssl: sinSSL ? false : { rejectUnauthorized: false },
     max: 3,
     idleTimeoutMillis: 10_000,
-    connectionTimeoutMillis: 15_000,
-    keepAlive: true
+    connectionTimeoutMillis: 15_000
   });
-
-  pool.on('error', (error) => {
-    console.error('Conexión inactiva de PostgreSQL cerrada:', error.code ?? error.message);
-  });
-
-  return pool;
 }
 
-async function crearPoolMySQL() {
-  const { default: mysql } = await import('mysql2/promise');
+function crearPoolMySQL() {
   const pool = mysql.createPool({
     host: env.db.host,
     port: env.db.port,
     user: env.db.user,
     password: env.db.password,
     database: env.db.name,
-    ssl: { rejectUnauthorized: false },
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,
@@ -53,7 +45,7 @@ async function crearPoolMySQL() {
   return pool;
 }
 
-export const pool = esPostgres ? crearPoolPostgres() : await crearPoolMySQL();
+export const pool = esPostgres ? crearPoolPostgres() : crearPoolMySQL();
 
 function convertirPlaceholders(sql) {
   let indice = 0;

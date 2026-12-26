@@ -144,7 +144,6 @@ btnMarcarTodas.addEventListener('click', async () => {
 
 filtroLeidas.addEventListener('change', cargar);
 
-const cargaInicial = cargar();
 const usuario = await iniciarPanel({ avisoId: 'aviso' });
 
-if (usuario) await cargaInicial;
+if (usuario) await cargar();

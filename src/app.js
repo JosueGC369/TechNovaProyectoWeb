@@ -44,16 +44,7 @@ const PAGINAS_STAFF = new Set([
   '/admin-metricas',
   '/admin-metricas.html'
 ]);
-const PAGINAS_CIUDADANO = new Set([
-  '/app',
-  '/app.html',
-  '/mis-reportes',
-  '/mis-reportes.html',
-  '/reporte-nuevo',
-  '/reporte-nuevo.html',
-  '/encuesta',
-  '/encuesta.html'
-]);
+const PAGINAS_CIUDADANO = new Set(['/app', '/app.html']);
 const PAGINAS_ADMIN = new Set([
   '/admin-usuarios',
   '/admin-usuarios.html',
@@ -71,22 +62,13 @@ const RUTA_VISTAS = path.join(env.raiz, 'vistas');
 const RUTA_PUBLICA = path.join(env.raiz, 'public');
 
 export async function crearApp() {
-  const { store, cerrar } = await crearAlmacenSesiones();
+  const { store, cerrar } = crearAlmacenSesiones();
   const app = express();
 
   await mkdir(env.uploadDir, { recursive: true }).catch(() => {});
 
   app.disable('x-powered-by');
   if (env.produccion) app.set('trust proxy', 1);
-
-  app.use((req, res, next) => {
-    if (req.path === '/health' || req.path === '/api' || req.path.startsWith('/api/')) {
-      res.setHeader('Cache-Control', 'no-store');
-      res.setHeader('Pragma', 'no-cache');
-    }
-
-    next();
-  });
 
   app.use(
     helmet({
@@ -133,7 +115,7 @@ export async function crearApp() {
       store,
       resave: false,
       saveUninitialized: false,
-      rolling: false,
+      rolling: true,
       cookie: {
         httpOnly: true,
         sameSite: 'lax',
@@ -171,32 +153,30 @@ export async function crearApp() {
     })
   );
   app.use((req, res, next) => {
-    const ruta = req.path.toLowerCase();
-
-    if (PAGINAS_DESACTIVADAS.has(ruta)) {
+    if (PAGINAS_DESACTIVADAS.has(req.path)) {
       return res.status(404).sendFile(path.join(RUTA_VISTAS, '404.html'));
     }
 
-    if (PAGINAS_PRIVADAS.has(ruta) && !req.session?.usuario) {
+    if (PAGINAS_PRIVADAS.has(req.path) && !req.session?.usuario) {
       const destino = `/login.html?next=${encodeURIComponent(req.originalUrl)}`;
       return res.redirect(302, destino);
     }
 
     const rol = req.session?.usuario?.rol;
 
-    if (PAGINAS_SOLO_ANONIMAS.has(ruta) && req.session?.usuario) {
+    if (PAGINAS_SOLO_ANONIMAS.has(req.path) && req.session?.usuario) {
       return res.redirect(302, rol === 'ciudadano' ? '/app.html' : '/admin.html');
     }
 
-    if (PAGINAS_CIUDADANO.has(ruta) && rol && rol !== 'ciudadano') {
+    if (PAGINAS_CIUDADANO.has(req.path) && rol && rol !== 'ciudadano') {
       return res.redirect(302, '/admin.html');
     }
 
-    if (PAGINAS_STAFF.has(ruta) && !['supervisor', 'admin'].includes(rol)) {
+    if (PAGINAS_STAFF.has(req.path) && !['supervisor', 'admin'].includes(rol)) {
       return res.redirect(302, '/app.html');
     }
 
-    if (PAGINAS_ADMIN.has(ruta) && rol !== 'admin') {
+    if (PAGINAS_ADMIN.has(req.path) && rol !== 'admin') {
       return res.redirect(302, rol === 'supervisor' ? '/admin.html' : '/app.html');
     }
 
@@ -209,7 +189,7 @@ export async function crearApp() {
     const pagina =
       req.path === '/'
         ? 'index'
-        : req.path.replace(/^\/+/, '').replace(/\.html$/i, '').toLowerCase();
+        : req.path.replace(/^\/+/, '').replace(/\.html$/, '');
 
     if (!/^[a-z0-9-]+$/i.test(pagina)) return next();
 
