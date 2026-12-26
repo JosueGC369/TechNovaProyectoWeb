@@ -145,8 +145,15 @@ export function obtenerNext(rol) {
   const parametros = new URLSearchParams(window.location.search);
   const next = parametros.get('next');
 
-  if (next && next.startsWith('/') && !next.startsWith('//')) {
-    return next;
+  if (next && next.startsWith('/') && !next.startsWith('//') && !next.includes('\\')) {
+    try {
+      const destino = new URL(next, window.location.origin);
+
+      if (destino.origin === window.location.origin) {
+        return `${destino.pathname}${destino.search}${destino.hash}`;
+      }
+    } catch {
+    }
   }
 
   return rutaInicio(rol);

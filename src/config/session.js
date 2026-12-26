@@ -29,6 +29,7 @@ export function crearAlmacenSesiones() {
     user: env.db.user,
     password: env.db.password,
     database: env.db.name,
+    ssl: { rejectUnauthorized: false },
     waitForConnections: true,
     connectionLimit: 5,
     charset: 'utf8mb4'

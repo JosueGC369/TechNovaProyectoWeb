@@ -272,9 +272,19 @@ export async function verificarCorreo(req, res) {
   }
 
   await transaccion(async (conexion) => {
-    await conexion.query('UPDATE tokens_cuenta SET usado = 1 WHERE id = ?', [
-      fila.id
-    ]);
+    const [resultado] = await conexion.query(
+      'UPDATE tokens_cuenta SET usado = 1 WHERE id = ? AND usado = 0',
+      [fila.id]
+    );
+
+    if (resultado.affectedRows === 0) {
+      throw new ErrorHttp(
+        400,
+        'INVALID_OR_EXPIRED_TOKEN',
+        'El enlace venció o ya fue utilizado.'
+      );
+    }
+
     await conexion.query(
       `UPDATE usuarios
        SET correo_verificado = 1,
