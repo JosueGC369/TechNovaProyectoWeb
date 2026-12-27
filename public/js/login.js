@@ -67,36 +67,3 @@ formulario.addEventListener('submit', async (evento) => {
     restaurarBoton(boton);
   }
 });
-
-async function cargarCuentasDemo() {
-  try {
-    const datos = await api('/api/auth/demo');
-    const usuarios = datos?.data?.usuarios ?? [];
-
-    if (usuarios.length === 0) return;
-
-    const contenedor = document.getElementById('cuentas-demo-fila');
-    const caja = document.getElementById('cuentas-demo');
-
-    for (const usuario of usuarios) {
-      const botonDemo = document.createElement('button');
-      botonDemo.type = 'button';
-      botonDemo.textContent = usuario.rol;
-      botonDemo.title = `${usuario.correo} · ${usuario.password}`;
-
-      botonDemo.addEventListener('click', () => {
-        formulario.correo.value = usuario.correo;
-        formulario.password.value = usuario.password;
-        formulario.correo.focus();
-        ocultarAviso(aviso);
-      });
-
-      contenedor.append(botonDemo);
-    }
-
-    caja.hidden = false;
-  } catch {
-  }
-}
-
-cargarCuentasDemo();

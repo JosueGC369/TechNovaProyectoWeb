@@ -1,17 +1,12 @@
-import bcrypt from 'bcryptjs';
 import { pathToFileURL } from 'node:url';
 import {
   conflictoCategoriasSQL,
   conflictoCuadrillasSQL,
   conflictoPermisosSQL,
-  conflictoUsuariosSQL,
   q,
   transaccion
 } from '../config/db.js';
 import { PERMISOS_DEFECTO } from '../config/permisos.js';
-
-const COSTO_BCRYPT = 10;
-const PASSWORD_DEMO = 'Demo#2026';
 
 const CATEGORIAS = [
   {
@@ -55,12 +50,6 @@ const CATEGORIAS = [
 const CUADRILLAS = [
   { nombre: 'Cuadrilla Centro', especialidad: 'Vialidades y baches' },
   { nombre: 'Cuadrilla Norte', especialidad: 'Alumbrado y emergencias' }
-];
-
-const USUARIOS = [
-  { nombre: 'Ciudadano Demo', correo: 'ciudadano@technova.mx', rol: 'ciudadano' },
-  { nombre: 'Supervisor Demo', correo: 'supervisor@technova.mx', rol: 'supervisor' },
-  { nombre: 'Administrador Demo', correo: 'admin@technova.mx', rol: 'admin' }
 ];
 
 const REPORTES_DEMO = [
@@ -244,8 +233,8 @@ async function sembrarReportesDemo({ log }) {
   const [categorias, cuadrillas, ciudadano, supervisor] = await Promise.all([
     q('SELECT id, nombre, tiempo_max_horas FROM categorias'),
     q('SELECT id, nombre FROM cuadrillas'),
-    q("SELECT id FROM usuarios WHERE correo = 'ciudadano@technova.mx' LIMIT 1"),
-    q("SELECT id FROM usuarios WHERE correo = 'supervisor@technova.mx' LIMIT 1")
+    q("SELECT id FROM usuarios WHERE rol = 'ciudadano' ORDER BY id ASC LIMIT 1"),
+    q("SELECT id FROM usuarios WHERE rol = 'supervisor' ORDER BY id ASC LIMIT 1")
   ]);
 
   const categoriaPorNombre = new Map(
@@ -258,7 +247,7 @@ async function sembrarReportesDemo({ log }) {
   const idSupervisor = supervisor[0]?.id;
 
   if (!idCiudadano || !idSupervisor) {
-    log('Reportes de ejemplo: faltan los usuarios demo; se omiten.');
+    log('Reportes de ejemplo: faltan usuarios ciudadano o supervisor; se omiten.');
     return 0;
   }
 
@@ -518,36 +507,19 @@ export async function sembrar({ silencioso = false } = {}) {
     );
   }
 
-  const hash = await bcrypt.hash(PASSWORD_DEMO, COSTO_BCRYPT);
-
-  for (const usuario of USUARIOS) {
-    await q(
-      `INSERT INTO usuarios
-         (nombre, correo, contrasena_hash, rol, estado, correo_verificado)
-       VALUES (?, ?, ?, ?, 'activo', 1)
-       ${conflictoUsuariosSQL()}`,
-      [usuario.nombre, usuario.correo, hash, usuario.rol]
-    );
-  }
-
   await sembrarPermisos();
   const reportes = await sembrarReportesDemo({ log });
 
   log(
     `Semillas listas: ${CATEGORIAS.length} categorías, ` +
-      `${CUADRILLAS.length} cuadrillas, ${USUARIOS.length} usuarios demo, ` +
+      `${CUADRILLAS.length} cuadrillas, ` +
       `${PERMISOS_DEFECTO.length} permisos y ${reportes} reportes de ejemplo.`
   );
   log('');
-  log('Usuarios demo (solo desarrollo):');
-  for (const usuario of USUARIOS) {
-    log(`  ${usuario.rol.padEnd(10)} ${usuario.correo}  /  ${PASSWORD_DEMO}`);
-  }
 
   return {
     categorias: CATEGORIAS.length,
     cuadrillas: CUADRILLAS.length,
-    usuarios: USUARIOS.length,
     permisos: PERMISOS_DEFECTO.length,
     reportes
   };

@@ -1020,47 +1020,6 @@ svg {
   margin-bottom: 20px;
 }
 
-.cuentas-demo {
-  margin-top: 22px;
-  padding: 14px 16px;
-  border: 1px dashed var(--gris-300);
-  border-radius: var(--radio-sm);
-  background: var(--blanco);
-}
-
-.cuentas-demo__titulo {
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gris-500);
-  margin-bottom: 8px;
-}
-
-.cuentas-demo__fila {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.cuentas-demo button {
-  border: 1px solid var(--gris-200);
-  background: var(--gris-100);
-  color: var(--gris-700);
-  border-radius: 999px;
-  padding: 5px 10px;
-  font: inherit;
-  font-size: 0.74rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.cuentas-demo button:hover {
-  border-color: var(--marino-600);
-  color: var(--marino-900);
-  background: var(--marino-100);
-}
-
 .requisitos {
   list-style: none;
   padding: 0;
